@@ -47,9 +47,8 @@ Where the url entry points to the NUTCase app and the target parameter points to
 If you want to see what UPS variables are available from your UPS then you can call the endpoint in a browser to get a list of entries.
 Enter the following in your browser, changing the address, port and target parameter to match your set up.
 
-'''
-http://10.0.10.9:9995/json?target=10.0.10.9:3493
-'''
+`http://10.0.10.9:9995/json?target=10.0.10.9:3493`
+
 You should then see a screen like this, listing the JSON data that was provided by the server
 
 ![Firefox JSON dump](https://github.com/ArthurMitchell42/nutcase/blob/15578155abbdeea9f67940851eb1b176f525f863/resources/json-firefox.jpg)
