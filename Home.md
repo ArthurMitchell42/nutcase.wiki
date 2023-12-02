@@ -1,3 +1,4 @@
+# NUTCase Wiki
 ## A Network UPS Tools (NUT) exporter to pass data to Prometheus and any JSON compatible application.
 
 Welcome to the nutcase wiki!
