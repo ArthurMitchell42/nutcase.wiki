@@ -8,4 +8,4 @@ Welcome to the nutcase wiki!
 * The JSON output can be used with [Uptime Kuma](https://github.com/louislam/uptime-kuma) and other reporting, alarming and monitoring apps.
 * Provides diagnostic information and usage information.
 
-Customising the data displayed on the [HomePage](WikiPage) app.
+Customising the data displayed on the [HomePage](Customising the data displayed on the HomePage app) app.
