@@ -1,5 +1,7 @@
 To display the UPS data on a [HomePage](https://gethomepage.dev) page you use a [customapi widget](https://gethomepage.dev/v0.7.3/widgets/services/customapi). 
 
+![HomePage example](https://github.com/ArthurMitchell42/nutcase/blob/15578155abbdeea9f67940851eb1b176f525f863/resources/homepage-image.jpg)
+
 A basic example of this is:
 ```
 - UPS-Other:
