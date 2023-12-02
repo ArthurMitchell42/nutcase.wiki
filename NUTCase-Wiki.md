@@ -9,4 +9,3 @@ Welcome to the nutcase wiki!
 * Provides diagnostic information and usage information.
 
 Customising the data displayed on the [HomePage](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-data-displayed-on-the-HomePage-app) app.
-[[text|https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-data-displayed-on-the-HomePage-app]]
