@@ -9,6 +9,10 @@ Welcome to the nutcase wiki!
 * The JSON output can be used with [Uptime Kuma](https://github.com/louislam/uptime-kuma) and other reporting, alarming and monitoring apps.
 * Provides diagnostic information and usage information.
 
+### Issues using NUTCase
+Networking containers and servers can throw up issues which can usually be resolved with a few simple steps.
+[**Please follow these steps before raising issues**](https://github.com/ArthurMitchell42/nutcase/wiki/Diagnosing-Connection-Issues)
+
 ### Using NUTCase
 
 How to [use the JSON returned by NUTCase](https://github.com/ArthurMitchell42/nutcase/wiki/Using-the-JSON-returned-by-NUTCase)
