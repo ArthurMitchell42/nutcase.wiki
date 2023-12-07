@@ -1,0 +1,74 @@
+NUTCase returns JSON containing information about the server followed by the variables for one, or more than one, UPS depending on how many UPS devices are being handled by this particular instance of the UPS tools. 
+
+To parse the JSON you will need to know the name (or names) of the UPS devices. If you are unsure what the name(s) are you can use telnet as described in the debugging connectivity page or simply open a browser and put the URL in to load the JSON. Most browsers will give you some type of basic formatting if the receive JSON. 
+
+All systems will return slightly different variables and names however a basic example of the JSON output is  as follows:  
+
+```
+{ 
+    "server_version": "1.2.3",  
+    "server_address": "10.10.10.9",  
+    "server_port": 3493,  
+    "apcmain1":  
+        { 
+            "description": "Description unavailable",  
+            "battery.charge": "100",  
+            "battery.charge.low": "10",  
+            "battery.charge.warning": "50",  
+            "battery.runtime": "3000", 
+            "battery.voltage": "13.7",  
+            "battery.voltage.nominal": "12.0", 
+==== Other variables ==== 
+        } 
+} 
+```
+
+The root level entries server version, address and port are basic information about the server. The name of the UPS device comes next and in this case is apcmain1. In order to access the dat you will need to know the name assigned to the UPS. 
+
+If the NUT server is handling multiple UPS devices then at the end of the variable list another UPS device name will be given followed by the variable list for that device. 
+
+If you are using the JSON with HomePage then you should use the customapi widget to get and access the JSON data. 
+
+I wont duplicate the HomePage documentation here but you can see what is possible from their API. In your services.yaml you can add a customapi widget along the following way. Note that you will need to change this example, particularly the UPS device name, for your system. 
+
+``` 
+- A group name: 
+    - A sub name: 
+        href: http://10.10.10.10:9995/log?lines=40 
+        description: My UPS 
+        icon: ups.png 
+        widget: 
+            type: customapi 
+            url: http://10.10.10.10:9995/json?target=10.10.10.9:3493 
+            refreshInterval: 60000 # Refresh in milliseconds, don’t overload your server 
+            method: GET 
+            mappings: 
+                - field:  
+                    apcmain1: 
+                      input.voltage 
+                  label: Input 
+                  format: text 
+                  suffix: V 
+                - field:  
+                    apcmain1: battery.runtime 
+                  label: Runtime 
+                  format: float 
+                  scale: 1/60 
+                  suffix: Min 
+                - field:  
+                    apcmain1: 
+                      ups.load 
+                  label: Power 
+                  format: text 
+                  suffix: "%" 
+                - field:  
+                    apcmain1: 
+                      ups.status 
+                  label: Status 
+                  format: text 
+                  remap: 
+                    - value: "OL" 
+                      to: On-Line 
+                    - value: "OB" 
+                      to: Discharge 
+```
