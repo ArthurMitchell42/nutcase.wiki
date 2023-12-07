@@ -10,6 +10,9 @@ Welcome to the nutcase wiki!
 * Provides diagnostic information and usage information.
 
 ### Using NUTCase
+
+How to [use the JSON returned by NUTCase](https://github.com/ArthurMitchell42/nutcase/wiki/Using-the-JSON-returned-by-NUTCase)
+
 Customising the data displayed on the [HomePage](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-data-displayed-on-the-HomePage-app) app.
 
 Using NUTCase with [Prometheus and Grafana](https://github.com/ArthurMitchell42/nutcase/wiki/Using-with-Prometheus-and-Grafana)
