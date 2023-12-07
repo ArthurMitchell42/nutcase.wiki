@@ -12,4 +12,4 @@ Welcome to the nutcase wiki!
 ### Using NUTCase
 Customising the data displayed on the [HomePage](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-data-displayed-on-the-HomePage-app) app.
 
-[Using with Prometheus and Grafana](https://github.com/ArthurMitchell42/nutcase/wiki/Using-with-Prometheus-and-Grafana)
+Using NUTCase with [Prometheus and Grafana](https://github.com/ArthurMitchell42/nutcase/wiki/Using-with-Prometheus-and-Grafana)
