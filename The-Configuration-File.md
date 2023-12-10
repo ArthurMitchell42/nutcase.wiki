@@ -1,4 +1,4 @@
-###**From V0.2.0 (Currently in beta)**
+#### **From V0.2.0 (Currently in beta)**
 
 ## Location
 The configuration file should be placed in the volume mapped to _/config_ and it should have the file name _nutcase.yml_.
