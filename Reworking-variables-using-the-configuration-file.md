@@ -31,13 +31,13 @@ Here is a list of the reworking transforms with an explanation of each:
 
 ### Time
 **Usage:** `style: time`
+
 This takes any variable from the UPS that returns an integer representing a number of seconds and transforms it using the options given by the [Python time.strftime function](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)
 
 This rework is particularly useful in turning the battery runtime in to a more human readable format.
 
 Syntax:
 ```yaml
-rework:
   - from: battery.runtime
     to: nutcase.battery.runtime
     style: time
@@ -57,9 +57,55 @@ See the Python library documentation for the possibilities.
 ### Simple Enumeration
 **Usage:** `style: simple-enum`
 
+This takes a variable string value and matches it from a list. It then substitutes the first matched value in to a new variable. 
+
+This provides a simple way to take things like status codes such as `OL` `OB` & `LB` and change them in to a human readable format.
+
+An example of this rework is:
+
+```yaml
+  - from: ups.status
+    to: nutcase.ups.status
+    style: simple-enum
+    control: 
+      from: [ "OL", "OB", "LB", "CHRG", "RB", "FSD", "BYPASS", "SD", "CP", "BOOST", "OFF" ]
+      to: [ "On-Line", "On-Bat", "Low-Bat", "Charging", "Replace-Bat", "Force-Shutdown", "Bypass", "Shutdown", "On-Line", "Boost", "Off" ]
+      default: "Other"
+```
+
+Here the control section contains `from` and `to` arrays. These form a one-to-one mapping to replace the received string.
+The new string from the `to` array is then placed in the JSON under the new variable `nutcase.ups.status`. The original variable `ups.status` remains unchanged.
+
+The string given in the `default` section is used for the output variable if the value of `ups.status` does not match any entry in the `from` list.
+
+> [!WARNING]
+> Please note that some UPS vendors use this field as a composite value while others send only a single string. For example, when a device is recharging following an outage some devices will send `ups.status` as `OL CHRG` while others may send `CHRG`, implying that if the device is charging then the line power must be present. You can use the composite enumeration, below, to reduce this issue.
 
 ### Composite Enumeration
 **Usage:** `style: comp-enum`
+
+This takes a variable string value and matches it from a list. Unlike the simple enumeration it splits the incoming variable string if there are multiple sub-strings and for each match in the `from` array it adds matched value in the `to` array in to a new variable. 
+
+This provides a simple way to take things like status codes such as `OL` `OB` & `LB` and change them in to a human readable format.
+
+An example of this rework is:
+
+```yaml
+  - from: ups.status
+    to: nutcase.ups.status.composite
+    style: comp-enum
+    control: 
+      from: [ "OL", "OB", "LB", "CHRG", "RB", "FSD", "BYPASS", "SD", "CP", "BOOST", "OFF" ]
+      to: [ "On-Line", "On-Bat", "Low-Bat", "Charging", "Replace-Bat", "Force-Shutdown", "Bypass", "Shutdown", "On-Line", "Boost", "Off" ]
+      default: "Other"
+      join: "-"
+```
+The string given in the `default` section is used for the output variable if the value of `ups.status` does not match any entry in the `from` list.
+
+The `join` keyword is optional and provides a way to specify what character is used between concatenated strings. If not given then the default is a single space character. This example uses a dash and so would result in an output such as `On-Line-Charging`
+
+> [!TIP]
+> If your UPS sends several codes in the status string then be careful to tailor the length of the substituted strings. If you intend to display the output string on something like HomePage then a long string may look untidy on your page.
 
 ### Ratio
 **Usage:** `style: ratio`
@@ -67,7 +113,6 @@ See the Python library documentation for the possibilities.
 This rework takes two variable values, a nominal value which would represent the normal maximum of a value and a percentage, such as the percent current load, and produces an integer product of the two. In the example below, if the `ups.realpower.nominal` is 500 and the `ups.load` is 20 (representing the output current being 20% of the device capacity) then the new variable created `nutcase.ups.load.watts` would be 100. This represents 20% of the nominal capacity, or 100W.
 
 ```yaml
-rework:
   - from: ups.load
     to: nutcase.ups.load.watts
     style: ratio
