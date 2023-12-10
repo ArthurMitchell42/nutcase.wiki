@@ -20,3 +20,5 @@ How to [use the JSON returned by NUTCase](https://github.com/ArthurMitchell42/nu
 Customising the data displayed on the [HomePage](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-data-displayed-on-the-HomePage-app) app.
 
 Using NUTCase with [Prometheus and Grafana](https://github.com/ArthurMitchell42/nutcase/wiki/Using-with-Prometheus-and-Grafana)
+
+Setting up the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File)
