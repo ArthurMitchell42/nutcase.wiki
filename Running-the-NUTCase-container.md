@@ -43,7 +43,7 @@ services:
 ## Advanced Usage
 
 | Parameter | Function | Notes |
-| --------- | -------- | ----- |
+| --------- | -------- | -----:|
 | <b>Volume mappings</b> |  |  |
 | /path/to/config:/config | The directory on your host that is shared with the container. The log file will be generated here. | <b>Required</b> |
 | <b>Environment variables</b> |  |  |
