@@ -55,8 +55,9 @@ You should then see a screen like this, listing the JSON data that was provided 
 
 ![Firefox JSON dump](https://github.com/ArthurMitchell42/nutcase/blob/15578155abbdeea9f67940851eb1b176f525f863/resources/json-firefox.jpg)
 
-From this you can, for example, access the UPS load data as a field in HomePage by putting field, followed by an indented line with the UPS name (ups in this example from a Synology NAS). ?The name could easily be different however such as _aps-ups_ or _my-ups_ etc.
+From this you can, for example, access the UPS load data as a field in HomePage by putting field, followed by an indented line with the UPS name (ups in this example from a Synology NAS is their default). The name could easily be different however such as _aps-ups_ or _my-ups_ etc.
 You can then add the variable name such as _ups.load_ or _ups.model_ for example.
 
-The HomePage API page gives simple examples of manipulating the data to scale a numeric for example to change a run time figure from seconds to minutes, or to map the basic status messages such as OL, OB, LB etc. to more human readable strings.
+The HomePage API page gives simple examples of manipulating JSON data to scale a numeric for example or to map the basic status messages such as OL, OB, LB etc. to more human readable strings.
 
+To use NUTCase to make more substantial changes to variables that are more human friendly see [Reworking Variables](https://github.com/ArthurMitchell42/nutcase/wiki/Reworking-variables-using-the-configuration-file) 
