@@ -44,7 +44,7 @@ A basic example of this is:
                     - value: "OB"
                       to: Discharge
 ```
-Where the url entry points to the NUTCase app and the target parameter points to the NUT server. See the [readme](https://github.com/ArthurMitchell42/nutcase/blob/5df29c0c551b736d9724fb5b555f8ff9af7d0fb2/README.md) documentation for details of specifying end point targets.
+Where the url entry points to the NUTCase app and the target parameter points to the NUT server. See the [Accessing and using NUTCase](https://github.com/ArthurMitchell42/nutcase/wiki/Accessing-and-Using-NUTCase) for details of how to specify targets (servers).
 
 If you want to see what UPS variables are available from your UPS then you can call the endpoint in a browser to get a list of entries.
 Enter the following in your browser, changing the address, port and target parameter to match your set up.
