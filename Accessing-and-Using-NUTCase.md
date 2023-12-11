@@ -16,6 +16,8 @@ Valid end points are:
 | **/raw** | JSON containing all, unprocessed, data received from the server. | This is intended for diagnostics only. |
 | **/apclog** | Displays the event data from an APC apcupsd server. | Must be used with **mode=apc** |
 
+## Parameters
+
 Valid URL parameters are:
 
 | Path | Function | Notes |
