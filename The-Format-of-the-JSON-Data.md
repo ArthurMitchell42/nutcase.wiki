@@ -15,6 +15,8 @@ The contents of the response contains some basic information about the server su
 > [!NOTE]
 > If you have a commercial NAS device you may not have control over the name or description. For example a Synology NAS will always name the device `ups` and the  description will be `Description unavailable`
 
+## The UPS Device Data
+
 Below each UPS device name there are two constant keys, `description` and `clients` along with a list of key-value pairs of the UPS information which the server returns.
 
 ```json
@@ -31,6 +33,8 @@ Below each UPS device name there are two constant keys, `description` and `clien
    }
 }
 ```
+
+## Client Devices
 
 Below `clients` there are two keys, `list` and `count`. The list is only supported by NUT servers, not APC daemons and may or may not be provided by the server depending on the implementation. If the clients are not provided by the server than the key and list will be present but empty.
 
