@@ -1,5 +1,5 @@
 # NUTCase Wiki
-## A Network UPS Tools (NUT) exporter to pass data to Prometheus and any JSON compatible application.
+## A **Network UPS Tools (NUT)** and **APC daemon** exporter to pass data to Prometheus and any JSON compatible applications
 
 Welcome to the nutcase wiki!
 
