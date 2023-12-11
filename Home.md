@@ -15,6 +15,10 @@ Networking containers and servers can throw up issues which can usually be resol
 
 ### Using NUTCase
 
+Please see [Running the NUTCase container](https://github.com/ArthurMitchell42/nutcase/wiki/Running-the-NUTCase-container) to get started
+
+To access NUTCase see [Accessing and Using NUTCase](https://github.com/ArthurMitchell42/nutcase/wiki/Accessing-and-Using-NUTCase)
+
 How to [use the JSON returned by NUTCase](https://github.com/ArthurMitchell42/nutcase/wiki/Using-the-JSON-returned-by-NUTCase)
 
 Customising the data displayed on the [HomePage](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-data-displayed-on-the-HomePage-app) app.
