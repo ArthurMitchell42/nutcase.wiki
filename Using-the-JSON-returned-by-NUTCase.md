@@ -4,7 +4,7 @@ To parse the JSON you will need to know the name (or names) of the UPS devices. 
 
 All systems will return slightly different variables and names however a basic example of the JSON output is  as follows:  
 
-```
+```json
 { 
     "server_version": "1.2.3",  
     "server_address": "10.10.10.9",  
@@ -31,7 +31,7 @@ If you are using the JSON with HomePage then you should use the customapi widget
 
 I wont duplicate the HomePage documentation here but you can see what is possible from their API. In your services.yaml you can add a customapi widget along the following way. Note that you will need to change this example, particularly the UPS device name, for your system. 
 
-``` 
+```yaml
 - A group name: 
     - A sub name: 
         href: http://10.10.10.10:9995/log?lines=40 
