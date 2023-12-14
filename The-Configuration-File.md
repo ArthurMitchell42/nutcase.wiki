@@ -48,7 +48,7 @@ webhooks:
   fail: http://X.X.X.X:3001/api/push/yyyyyyyyyyyy?status=down&msg=OK&ping=
 ```
 
-## The webhooks Section
+## 1. The webhooks Section
 
 The presence of this section is optional. If you don't use web hooks you can omit it.
 
@@ -89,7 +89,7 @@ webhooks:
     - http://Y.Y.Y.Y:3001/api/push/bbbbbbbbbbbb?status=up&msg=OK&ping= 
 ```
 
-## The settings Section
+## 1. The settings Section
 
 Entries in this section are optional but if a parameter is defined here then **it overrides** the corrosponding environment variable set on the Docker container.
 
