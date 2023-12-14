@@ -1,7 +1,7 @@
 #### **From V0.2.0 (Currently in beta)**
 
 ## Location
-The configuration file should be placed in the volume mapped to _/config_ and it should have the file name _nutcase.yml_.
+The configuration file should be placed in the directory mapped to _/config_ in the docker-compose or command line used to run NUTCase. To be found and used it should have the file name _nutcase.yml_.
 
 ## Format 
 The format is YAML and at the moment it is used to specify the rework on the variables, see [Reworking variables](https://github.com/ArthurMitchell42/nutcase/wiki/Reworking-variables-using-the-configuration-file)
