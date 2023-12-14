@@ -43,7 +43,7 @@ See [WebHooks](https://github.com/ArthurMitchell42/nutcase/wiki/WebHooks) for an
 
 ### Rules for calling
 
-If a name is present it wail be called when the triggering event occurs. If the name is not present but the `default` hook is given then the `default` one will be called. If neither a named hook or the default are present then not action will be taken.
+If a name is present it wall be called when the triggering event occurs. If the name is not present but the `default` hook is given then the `default` one will be called. If neither a named hook or the default are present then not action will be taken.
 
 With this in mind, if you intend to use hooks then your configuration will probably look like one of these two examples:
 
