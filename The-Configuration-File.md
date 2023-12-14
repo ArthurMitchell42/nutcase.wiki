@@ -82,7 +82,7 @@ Entries in this section are optional but if a parameter is defined here then **i
 | ----- | -------- | ------- | -------------------- |
 | log_level | Sets the level of detail in the log | DEBUG, INFO, WARNING, ERROR, CRITICAL, FATAL | LOG_LEVEL |
 | log_requests | Log or not HTTP requests to NUTCase | True False | LOG_REQUESTS | 
-| log_requests_debug | Detailed logging only for deep dives | LOG_REQUESTS_DEBUG |
+| log_requests_debug | Detailed logging only for deep dives | True False | LOG_REQUESTS_DEBUG |
 | order_metrics | Print the metrics in a specific order | True False | ORDER_METRICS | 
 | coloured_log | Colour the log entries printed by the /log end point. | True False | COLOURED_LOG | 
 | default_log_lines | When the /log endpoint is called | Integer | DEFAULT_LOG_LINES |
@@ -91,4 +91,26 @@ Entries in this section are optional but if a parameter is defined here then **i
 | logfile_name | The log file name | A valid name | None | 
 | server_port | Not usually required to change from the default | Integer | SERVER_PORT |
 
+According to the YAML standard the following values are recognised as Boolean and are **all case insensitive**:
 
+| True | False |
+| ---- | ----- |
+| True, On and Yes | False, Off and No
+
+An example settings section reiterating the default values would be:
+
+```
+settings:
+  log_level: info
+  log_requests: True
+  log_requests_debug: false
+  order_metrics: True
+  coloured_log: True
+  default_log_lines: 20
+  logfile_maxbytes: 250000
+  logfile_backupcount: 5
+  logfile_name: nutcase.log
+  server_port: 9995
+```
+
+All values are optional.
