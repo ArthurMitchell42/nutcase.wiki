@@ -52,7 +52,7 @@ Examples of the `control` string and the resulting output are:
 | "%H:%M:%S" | 00:22:05 |
 | "%-M:%S"   | 7m 05s   |
 
-See the Python library documentation for the possibilities.
+See the  [Python library](https://docs.python.org/3/library/time.html#time.strftime) documentation for the possibilities.
 
 ### Simple Enumeration
 **Usage:** `style: simple-enum`
