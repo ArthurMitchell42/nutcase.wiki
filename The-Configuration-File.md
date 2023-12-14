@@ -82,13 +82,13 @@ Entries in this section are optional but if a parameter is defined here then **i
 | ----- | -------- | ------- | -------------------- |
 | log_level | Sets the level of detail in the log | DEBUG, INFO, WARNING, ERROR, CRITICAL, FATAL | LOG_LEVEL |
 | log_requests | Log or not HTTP requests to NUTCase | True False | LOG_REQUESTS | 
-| log_requests_debug | | |
-| order_metrics | | |
-| coloured_log | | |
-| default_log_lines |  |  |
-| logfile_maxbytes |  |  |
-| logfile_backupcount |  |  |
-| logfile_name |  |  |
-| server_port | | |
+| log_requests_debug | Detailed logging only for deep dives | LOG_REQUESTS_DEBUG |
+| order_metrics | Print the metrics in a specific order | True False | ORDER_METRICS | 
+| coloured_log | Colour the log entries printed by the /log end point. | True False | COLOURED_LOG | 
+| default_log_lines |  |  | DEFAULT_LOG_LINES |
+| logfile_maxbytes | The max size of a log before rotation |  | None |
+| logfile_backupcount | The number of rotated log files to keep | None |
+| logfile_name | The log file name |  | None | 
+| server_port | Not usually required to change from the default | Integer | SERVER_PORT |
 
 
