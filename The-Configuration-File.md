@@ -24,7 +24,7 @@ rework:
 
 Details of what reworking options are available are listed in [Reworking variables](https://github.com/ArthurMitchell42/nutcase/wiki/Reworking-variables-using-the-configuration-file)
 
-**From versions > V0.2.0 only**
+# From versions > V0.2.0 only
 ## Valid sections
 
 | Section name | Purpose |
@@ -35,5 +35,60 @@ Details of what reworking options are available are listed in [Reworking variabl
 
 ## The webhooks Section
 
+The presence of this section is optional. If you don't use web hooks you can omit it.
+
+Under `webhooks` comes a list of _names_. The name represents the purpose of the hook and for NUTCase valid names are: `ok`, `fail` & `default`
+
+See [WebHooks](https://github.com/ArthurMitchell42/nutcase/wiki/WebHooks) for an explanation of when each name is called.
+
+### Rules for calling
+
+If a name is present it wail be called when the triggering event occurs. If the name is not present but the `default` hook is given then the `default` one will be called. If neither a named hook or the default are present then not action will be taken.
+
+With this in mind, if you intend to use hooks then your configuration will probably look like one of these two examples:
+
+```yaml
+webhooks:
+  ok: http://X.X.X.X:3001/api/push/xxxxxxxxxxxx?status=up&msg=OK&ping= 
+  fail: http://X.X.X.X:3001/api/push/yyyyyyyyyyyy?status=down&msg=OK&ping=
+```
+
+In this example, and web hook triggered will call the default.
+
+```yaml
+webhooks:
+  default: http://X.X.X.X:3001/api/push/xxxxxxxxxxxxx?status=up&msg=OK&ping= 
+```
+
+### Defining multiple hooks
+
+If you have redundancy in your system with more than one monitoring instance you can define multiple web hooks per name. When a condition triggers web hook each URL on the list will be called in turn. Here is an example of how to give multiple URLs for any web hook name:
+
+```
+webhooks:
+  ok: 
+    - http://X.X.X.X:3001/api/push/xxxxxxxxxxxx?status=up&msg=OK&ping= 
+    - http://Y.Y.Y.Y:3001/api/push/yyyyyyyyyyyy?status=up&msg=OK&ping= 
+  fail: 
+    - http://X.X.X.X:3001/api/push/aaaaaaaaaaaa?status=down&msg=OK&ping=
+    - http://Y.Y.Y.Y:3001/api/push/bbbbbbbbbbbb?status=up&msg=OK&ping= 
+```
+
 ## The settings Section
+
+Entries in this section are optional but if a parameter is defined here then **it overrides** the corrosponding environment variable set on the Docker container.
+
+| Entry | Function | Options | Environment Variable |
+| ----- | -------- | ------- | -------------------- |
+| log_level | Sets the level of detail in the log | DEBUG, INFO, WARNING, ERROR, CRITICAL, FATAL | LOG_LEVEL |
+| log_requests | Log or not HTTP requests to NUTCase | True False | LOG_REQUESTS | 
+| log_requests_debug | | |
+| order_metrics | | |
+| coloured_log | | |
+| default_log_lines |  |  |
+| logfile_maxbytes |  |  |
+| logfile_backupcount |  |  |
+| logfile_name |  |  |
+| server_port | | |
+
 
