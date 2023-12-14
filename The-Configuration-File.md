@@ -89,7 +89,7 @@ webhooks:
     - http://Y.Y.Y.Y:3001/api/push/bbbbbbbbbbbb?status=up&msg=OK&ping= 
 ```
 
-## 1. The settings Section
+## 2. The settings Section
 
 Entries in this section are optional but if a parameter is defined here then **it overrides** the corrosponding environment variable set on the Docker container.
 
