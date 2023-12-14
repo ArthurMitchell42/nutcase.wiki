@@ -68,7 +68,7 @@ webhooks:
   fail: http://X.X.X.X:3001/api/push/yyyyyyyyyyyy?status=down&msg=OK&ping=
 ```
 
-In this example, and web hook triggered will call the default.
+In this example, any web hook triggered will call the default.
 
 ```yaml
 webhooks:
