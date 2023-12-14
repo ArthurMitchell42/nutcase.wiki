@@ -33,6 +33,21 @@ Details of what reworking options are available are listed in [Reworking variabl
 | webhooks | Defines a set of URLs which will be called under given conditions [See WebHooks](https://github.com/ArthurMitchell42/nutcase/wiki/WebHooks) for details |
 | settings | General settings which override the environment variables |
 
+A simple example configuration file might be:
+
+```yaml
+rework:
+  - from: battery.runtime
+    to: nutcase.battery.runtime
+    style: time
+    control: "%Mm %Ss"
+settings:
+  log_level: warning
+webhooks:
+  ok: http://X.X.X.X:3001/api/push/xxxxxxxxxxxx?status=up&msg=OK&ping= 
+  fail: http://X.X.X.X:3001/api/push/yyyyyyyyyyyy?status=down&msg=OK&ping=
+```
+
 ## The webhooks Section
 
 The presence of this section is optional. If you don't use web hooks you can omit it.
@@ -64,7 +79,7 @@ webhooks:
 
 If you have redundancy in your system with more than one monitoring instance you can define multiple web hooks per name. When a condition triggers web hook each URL on the list will be called in turn. Here is an example of how to give multiple URLs for any web hook name:
 
-```
+```yaml
 webhooks:
   ok: 
     - http://X.X.X.X:3001/api/push/xxxxxxxxxxxx?status=up&msg=OK&ping= 
@@ -99,7 +114,7 @@ According to the YAML standard the following values are recognised as Boolean an
 
 An example settings section reiterating the default values would be:
 
-```
+```yaml
 settings:
   log_level: info
   log_requests: True
