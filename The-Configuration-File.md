@@ -9,7 +9,7 @@ The configuration file should be placed in the directory that is mapped to _/con
 | rework | Sets a sequence of rules to generate new variables in the JSON output based on rework rules |
 
 ## Format 
-The format is YAML and consists of named sections that perform dedicated function.
+The format is YAML and consists of named sections that perform dedicated functions. The log file will tell you if there are errors in the configuration file when the app starts however, to check your YAML configuration before use I recommend the [on-line YAML lint checker](https://onlineyamltools.com/validate-yaml) which will tell you if you configuration is properly formatted to the YAML standard.
 
 **For versions up to V0.2.0 the only valid section name is rework** and it is used to specify the rework on the variables, see [Reworking variables](https://github.com/ArthurMitchell42/nutcase/wiki/Reworking-variables-using-the-configuration-file)
 
