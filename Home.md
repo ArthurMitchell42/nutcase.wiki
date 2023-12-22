@@ -8,6 +8,10 @@ Welcome to the nutcase wiki!
 * Supports formatting the UPS status as JSON for use with the beautiful [HomePage](https://gethomepage.dev/) app.
 * The JSON output can be used with [Uptime Kuma](https://github.com/louislam/uptime-kuma) and other reporting, alarming and monitoring apps.
 * Provides diagnostic information and usage information.
+### How it work
+NUTCase forms a bridge between UPS server daemons and text/JSON consumers.
+
+![What it does](https://github.com/ArthurMitchell42/nutcase/blob/1c5c3f28a236339b83aedf5043a0c7b9ffc6bb25/resources/structure.png)
 
 ### Issues using NUTCase
 Networking containers and servers can throw up issues which can usually be resolved with a few simple steps.
