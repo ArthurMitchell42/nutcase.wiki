@@ -7,4 +7,4 @@
 [Linking to HomePage](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-Data-Displayed-on-the-HomePage-App)<br>
 [Customising](https://github.com/ArthurMitchell42/nutcase/wiki/Reworking-variables-using-the-configuration-file)<br>
 [Linking to Prometheus](https://github.com/ArthurMitchell42/nutcase/wiki/Using-with-Prometheus-and-Grafana)<br>
-
+[The APC Daemon](https://github.com/ArthurMitchell42/nutcase/wiki/NUTCase-and-APC's-apcupsd)<br>
