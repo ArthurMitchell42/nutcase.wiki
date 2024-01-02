@@ -10,7 +10,7 @@ Welcome to the nutcase wiki!
 * Provides diagnostic information and usage information.
 * Supports APC apcupsd servers
 ### How it work
-NUTCase forms a bridge between UPS server daemons and text/JSON consumers.
+NUTCase forms a bridge between any number of UPS server daemons and text/JSON consumers.
 
 ![What it does](https://github.com/ArthurMitchell42/nutcase/blob/1c5c3f28a236339b83aedf5043a0c7b9ffc6bb25/resources/structure.png)
 
