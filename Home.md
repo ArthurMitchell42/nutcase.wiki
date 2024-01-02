@@ -30,3 +30,5 @@ Customising the data displayed on the [HomePage](https://github.com/ArthurMitche
 Using NUTCase with [Prometheus and Grafana](https://github.com/ArthurMitchell42/nutcase/wiki/Using-with-Prometheus-and-Grafana)
 
 Setting up the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File)
+
+Using NUTCase with [APC devices](https://github.com/ArthurMitchell42/nutcase/wiki/NUTCase-and-APC's-apcupsd)
