@@ -135,6 +135,10 @@ settings:
 
 All values are optional.
 
+## 3. The servers Section
+
+Not implemented yet
+
 ## Environment variables
 
 
