@@ -42,8 +42,20 @@ Clicking the pull-down chevron at the top right of the status block shows a drop
 
 ![Gauges](https://github.com/ArthurMitchell42/nutcase/blob/c62eff4aa361f52a58121cae2fcff22a5deea648/resources/V0.3.0_alpha1_gauge1.png)
 
+The gauges show a variety of information about the battery, the input and output states. The outer, thicker ring shows the current state of the parameter and the thinner, inner ring indicates the limits or bounds associated with the measurement.
+
+For instance, the input voltage gauge has a green section for the acceptable range of line voltage and the red sections indicate at which point the UPS takes over the supply. This information is sourced from the data supplied by the UPS. If the inner ring is black or missing then your model may not supply this data. Check by following the documented diagnostics on this Wiki and view the JSON data for your device in a web browser to check the data your device sends.
+
 ![Tooltip](https://github.com/ArthurMitchell42/nutcase/blob/5213c44b872197a271c900396ca246ab48d86d88/resources/V0.3.0_alpha1_gauge2.png)
+
+Hovering over any gauge segment will show you the current value or the from-to range for things like input limits.
 
 ## Charts
 
 ![Charts](https://github.com/ArthurMitchell42/nutcase/blob/c62eff4aa361f52a58121cae2fcff22a5deea648/resources/V0.3.0_alpha1_chart1.png)
+
+The charts show a real-time graph of certain parameters. In this version the data is only stored while you view the page. A future version will log data at all times if there is interest in such a feature.
+
+Hover over a chart point to get the data value.
+
+The output power graph shows percentage capacity of the device. The left scale will indicate *true* power in Watts either if your device supplies a *nominal power* figure in it's output data, or you over ride the device power by specifying a `power` value in the `servers` section for this device. Check the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File) for details.
