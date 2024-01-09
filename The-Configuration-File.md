@@ -135,6 +135,9 @@ settings:
 
 All values are optional.
 
+_ToDo:   ui_format_runtime: "-Hh %-Mm %Ss"_
+
+
 ## 3. The servers Section
 
 Not implemented yet
