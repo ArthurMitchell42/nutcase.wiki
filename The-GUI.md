@@ -50,6 +50,8 @@ For instance, the input voltage gauge has a green section for the acceptable ran
 
 Hovering over any gauge segment will show you the current value or the from-to range for things like input limits.
 
+The input voltage and the battery voltage will also show a grey marker to indicate the nominal voltage if your device provides this information.
+
 ## Charts
 
 ![Charts](https://github.com/ArthurMitchell42/nutcase/blob/c62eff4aa361f52a58121cae2fcff22a5deea648/resources/V0.3.0_alpha1_chart1.png)
