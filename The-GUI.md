@@ -30,9 +30,13 @@ The plug and icon to it's right indicate the state of the incoming line voltage.
 
 The battery icon indicates normal, charging and discharging states by colour. Red indicates a critical battery level or a battery failure.
 
-Runtime is the reported time that the battery can sustain the output before shut down. The 
+Runtime is the reported time that the battery can sustain the output before shut down. The format of the number can be set with the `Settings->ui_format_runtime` option and the default is `"%-Hh %-Mm %Ss"`
+
+The sounder can indicate whether it is enabled, disabled and for NUT servers, whether it is muted. For APC servers, if the information is sent, it can also show under which conditions the sounder activates.
 
 ![Expanded](https://github.com/ArthurMitchell42/nutcase/blob/5c7895f8977a367d4a3eca13d0201539ba2d8507/resources/V0.3.0_alpha1_status_expand.png)
+
+Clicking the pull-down chevron at the top right of the status block shows a drop down with raw variable values for some of the key values. This is intended for diagnostics. Click it again to hide this section.
 
 ## Gauges
 
