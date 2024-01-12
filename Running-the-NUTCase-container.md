@@ -66,14 +66,10 @@ services:
       - '$DOCKER_DIR/nutcase:/config'
     environment:
       TZ: $TZ
-      # LOG_LEVEL - DEBUG INFO WARNING ERROR CRITICAL & FATAL are the options
+      # LOG_LEVEL - DEBUGVV DEBUGV DEBUG INFO WARNING ERROR CRITICAL & FATAL are the options
       LOG_LEVEL: INFO  
-      LOG_FILE=your-file-name.log
-      LOG_REQUESTS: True
-      LOG_REQUESTS_DEBUG: False
-      ORDER_METRICS: True
     healthcheck:
-      test: wget --spider -q  http://localhost:$NUTEXPORT_PORT/help
+      test: wget --spider -q  http://127.0.0.1:$NUTEXPORT_PORT/help
       interval: 3m30s
       timeout: 10s
       retries: 2
