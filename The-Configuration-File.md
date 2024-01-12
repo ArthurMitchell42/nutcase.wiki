@@ -110,7 +110,6 @@ Entries in this section are optional but if a parameter is defined here then **i
 | logfile_maxbytes | The max size of a log before rotation | Integer | None |
 | logfile_backupcount | The number of rotated log files to keep | Integer |  None |
 | logfile_name | The log file name | A valid name | None | 
-| server_port | Not usually required to change from the default | Integer | SERVER_PORT |
 | **GUI Controls** |  |  |  |
 | ui_format_runtime | Specifies the format in which the runtime value is displayed. Any valid format from the [Python strftime](https://strftime.org/) documentation will work. | String | "%-Hh %-Mm %Ss" |
 
