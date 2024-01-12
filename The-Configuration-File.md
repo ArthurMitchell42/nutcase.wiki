@@ -126,14 +126,9 @@ An example settings section reiterating the default values would be:
 ```yaml
 settings:
   log_level: info
-  log_requests: True
-  log_requests_debug: false
   order_metrics: True
   coloured_log: True
   default_log_lines: 20
-  logfile_maxbytes: 250000
-  logfile_backupcount: 5
-  logfile_name: nutcase.log
   server_port: 9995
 ```
 
