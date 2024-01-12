@@ -104,7 +104,7 @@ Entries in this section are optional but if a parameter is defined here then **i
 | order_metrics | Print the metrics in a specific order | True False | ORDER_METRICS | 
 | coloured_log | Colour the log entries printed by the /log end point. | True False | COLOURED_LOG | 
 | default_log_lines | When the /log endpoint is called | Integer | DEFAULT_LOG_LINES |
-| cache_period | The period after data is scraped from a server that it will be kept and sent should another request come from another end point or client. This mechanism reduces the impact on servers when Prometheus, Uptime Kuma and user GUI requests are all in play. | Integer | 30 (seconds) |
+| cache_period | The period (in seconds) after data is scraped from a server that it will be kept and sent should another request come from another end point or client. This mechanism reduces the impact on servers when Prometheus, Uptime Kuma and user GUI requests are all in play. | Integer | 30 (seconds) |
 | apc_strip_units | Numeric variables from an APC server often include the units after the value e.g. `"LOADPCT"=" 32.7 Percent Load Capacity"`. When displaying these variables with HomePage this can look untidy. This option controls stripping the text to leave the numeric. E.g. `"LOADPCT"="32.7"` | Boolean | True |
 | logfile_maxbytes | The max size of a log before rotation | Integer | None |
 | logfile_backupcount | The number of rotated log files to keep | Integer |  None |
