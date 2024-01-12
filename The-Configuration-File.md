@@ -101,11 +101,14 @@ Entries in this section are optional but if a parameter is defined here then **i
 | Entry | Function | Options | Environment Variable |
 | ----- | -------- | ------- | -------------------- |
 | log_level | Sets the level of detail in the log | DEBUG, INFO, WARNING, ERROR, CRITICAL, FATAL | LOG_LEVEL |
-| log_requests | Log or not HTTP requests to NUTCase | True False | LOG_REQUESTS | 
-| log_requests_debug | Detailed logging only for deep dives | True False | LOG_REQUESTS_DEBUG |
 | order_metrics | Print the metrics in a specific order | True False | ORDER_METRICS | 
 | coloured_log | Colour the log entries printed by the /log end point. | True False | COLOURED_LOG | 
 | default_log_lines | When the /log endpoint is called | Integer | DEFAULT_LOG_LINES |
+
+
+| cache_period | The period after data is scraped from a server that it will be kept and sent should another request come from another end point or client. This mechanism reduces the impact on servers when Prometheus, Uptime Kuma and user GUI requests are all in play. | Integer | 30 (seconds) |
+
+
 | logfile_maxbytes | The max size of a log before rotation | Integer | None |
 | logfile_backupcount | The number of rotated log files to keep | Integer |  None |
 | logfile_name | The log file name | A valid name | None | 
