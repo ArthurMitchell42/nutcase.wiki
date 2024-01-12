@@ -1,6 +1,6 @@
 ## Basic Structure
 
-The contents of the response contains some basic information about the server such as IP data and software version. Also at the top level there will be one entry per UPS device serviced by this server. The entry key is the device name set in the NUT or APC server configuration. 
+The contents of the JSON response contains some basic information about the server such as IP data and software version. Also at the top level there will be one entry per UPS device serviced by this server. The entry key is the device name set in the NUT or APC server configuration. 
 
 ```json
 {
