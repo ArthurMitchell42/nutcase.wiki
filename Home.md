@@ -12,7 +12,7 @@ Welcome to the nutcase wiki!
 ### How it work
 NUTCase forms a bridge between any number of UPS server daemons and text/JSON consumers.
 
-![What it does](https://github.com/ArthurMitchell42/nutcase/blob/1c5c3f28a236339b83aedf5043a0c7b9ffc6bb25/resources/structure.png)
+![What it does](https://github.com/ArthurMitchell42/nutcase/blob/d0369f6ca10f76816cfa317785bf40dd2288cc6a/resources/structure.png)
 
 ### Issues using NUTCase
 Networking containers and servers can throw up issues which can usually be resolved with a few simple steps.
