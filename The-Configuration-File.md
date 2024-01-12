@@ -98,9 +98,9 @@ webhooks:
 
 Entries in this section are optional but if a parameter is defined here then **it overrides** the corrosponding environment variable set on the Docker container.
 
-| Entry | Function | Options | Environment Variable |
+| Entry | Function | Options | Notes |
 | ----- | -------- | ------- | -------------------- |
-| log_level | Sets the level of detail in the log | DEBUG, INFO, WARNING, ERROR, CRITICAL, FATAL | LOG_LEVEL |
+| log_level | Sets the level of detail in the log | DEBUGVV, DEBUGV, DEBUG, INFO, WARNING, ERROR, CRITICAL, FATAL | LOG_LEVEL |
 | order_metrics | Print the metrics in a specific order | True False | ORDER_METRICS | 
 | coloured_log | Colour the log entries printed by the /log end point. | True False | COLOURED_LOG | 
 | default_log_lines | When the /log endpoint is called | Integer | DEFAULT_LOG_LINES |
@@ -138,14 +138,43 @@ settings:
 
 All values are optional.
 
-_ToDo:   ui_format_runtime: "-Hh %-Mm %Ss"_
-
-
 ## 3. The servers Section
 
-Not implemented yet
+The `servers` section allows servers to be listed in the GUI `Devices` list as well as specifying server specific information.
 
-_ToDo: power:_
+The general format of this section is as follows:
+
+```yaml
+servers:
+  - server: "10.0.10.9"
+    port: 3493
+    device: 'ups'
+    default: true
+    power: 550
+    username: monuser
+    password: secret
+  - server: "10.0.10.184"
+    port: 3493
+    device: 'alpha'
+    power: 2000
+  - server: "10.0.10.225"
+    port: 3551
+    device: 'SU600'
+    mode: 'apc'
+    power: 600
+```
+Each server has an entry which must include `server`, `port` and `device`. If a server is hosting more that one UPS device then there must be one entry for each device with the same server address. This is necessary to support login credentials. The optional entries are listed below.
+
+| Entry | Function | Options | Notes |
+| ----- | -------- | ------- | -------------------- |
+| server | Sets address of the NUT or APC server | IPv4 |  |
+| port | Sets port of the NUT or APC server | IPv4 |  |
+| device | Sets name of the UPS to which these settings belong | IPv4 |  |
+| mode | Specify whether this server is NUT or APC (apcupsd) | String 'apc' or 'nut' | 'nut' |
+| default | Add this to only one entry to mark it as the default to use when the root end point, `/` is called with not `addr` parameter. | Boolean | False |
+| username | Specify a user name when the NUT server requires authentication to scrape data. For most systems this is not required. | String |  |
+| password | Specify a password when the NUT server requires authentication to scrape data. For most systems this is not required. | String |  |
+| power | Specify a figure for the device power in Watts. Many UPS devices do not send the `ups.realpower.nominal` or `ups.power.nominal` variables. This means that real power values can not be displayed on the GUI. If this affects your system, specifying power here will allow this data to be displayed. | Integer |  |
 
 ## Environment variables
 
