@@ -1,7 +1,9 @@
 ## APC Support
-Support for APC is at an early stage and reworking variables is not yet supported. I plan to add this as soon as I can gather enough JSON captures to make a working test bench.
+Support for APC is maturing and reworking variables now supported. The `/metrics` end point in V0.3.0 on-wards will also support APC servers **meaning that one system such as Prometheus and a Grafana dashboard can be used to display historic information from both types of server!**.
 
 I don't currently have access to a live APC device and so I would be very grateful for any JSON captures from any APC devices with the model name. If you can help, please attach the JSON files to an issue and I will check and update support for APC when possible.
+
+Note in the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File) the parameter `apc_strip_units` now allows the variable data returned by APC to be tidied up for presentation to HomePage.
 
 ## Example configurations
 Thanks to [Duridblack](https://github.com/Druidblack) for this advice.
