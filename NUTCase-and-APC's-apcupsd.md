@@ -5,6 +5,35 @@ I don't currently have access to a live APC device and so I would be very gratef
 
 Note in the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File) the parameter `apc_strip_units` now allows the variable data returned by APC to be tidied up for presentation to HomePage.
 
+## Automatic translation - From V0.3.0 Beta
+
+From the beta releases of V0.3.0 on there is some automatic translation of the APC variables in to NUT format information. This process is **adative** in that a JSON scrape will return all the APC variables as well as translated NUT values.
+
+The following translations will occur:
+
+| NUT Variable | Function | APC Variable(s) used | Notes |
+| ----- | -------- | ------- | -------------------- |
+| ups.model | Device model | MODEL |  |
+| ups.delay.shutdown |  | DWAKE |  |
+| ups.delay.start |  | DSHUTD |  |
+| ups.beeper.status |  | BEEPSTATE / ALARMDEL | Device specific, these will be used as available |
+| ups.temperature |  | ITEMP |  |
+| ups.status |  | STATFLAG | Returns a composite string based in the set bit positions in STATFLAG |
+| ups.load |  | LOADPCT  |  |
+| ups.realpower.nominal |  | NOMPOWER |  |
+| input.voltage |  | LINEV |  |
+| output.voltage |  | OUTPUTV |  |
+| input.voltage.nominal |  | NOMOUTV / NOMINV | Device specific, these will be used as available |
+| input.transfer.low |  | LOTRANS |  |
+| input.transfer.high |  | HITRANS |  |
+| battery.voltage |  | BATTV |  |
+| battery.voltage.nominal |  | NOMBATTV |  |
+| battery.voltage.low |  | NOMBATTV | Inferred value, not explicitly sent by APC |
+| battery.charge |  | BCHARGE |  |
+| battery.charge.low<br>battery.charge.warning |  | MBATTCHG |  |
+| battery.runtime |  | TIMELEFT |  |
+| battery.runtime.low |  | MINTIMEL |  |
+
 ## Example configurations
 Thanks to [Duridblack](https://github.com/Druidblack) for this advice.
 
