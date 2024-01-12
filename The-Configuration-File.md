@@ -37,6 +37,7 @@ Details of what reworking options are available are listed in [Reworking variabl
 | rework | Sets a sequence of rules to generate new variables in the JSON output based on rework rules |
 | webhooks | Defines a set of URLs which will be called under given conditions [See WebHooks](https://github.com/ArthurMitchell42/nutcase/wiki/WebHooks) for details |
 | settings | General settings which override the environment variables |
+| servers | A list of servers & devices with specific settings |
 
 A simple example configuration file might be:
 
