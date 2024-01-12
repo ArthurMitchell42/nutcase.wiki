@@ -13,6 +13,7 @@ The main page shows a summary of a single UPS device. See below for a break down
 The toolbar icons allow quick movement to the other pages and get extra details about the device.
 From left to right the functions are:
 * `Device` A pull down to select you server and device from the list in the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File)
+* 'Download' This pull down allows quick viewing or downloading of the JSON, metrics or raw JSON as a text file to allow setup and inspection of the data returned by your UPS.
 * `Home` Return to the main page from any sub-page
 * `Logs` Display and download the log file or any rotated copies of such
 * :information_source: Opens a pop-up section in the main window with details of the server and device. This shows a list of UPS clients, if present.
