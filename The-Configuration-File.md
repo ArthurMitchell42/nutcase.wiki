@@ -189,27 +189,6 @@ Each server has an entry which must include `server`, `port` and `device`. If a 
 <td align="left"><b>Volume mapping</b><br>/path/to/config:/config</td>
 <td>The directory on your host that is shared with the container. The log file will be generated here.<br><i><b>Required</b></i></td>
 </tr>
-<tr>
-<td align="left"><b>Environment variable</b><br>LOG_FILE</td>
-<td>Changes the name of the logfile.<br><i><b>Optional</b></i> <i>Default: nutcase.log</i></td>
-</tr>
-<tr>
-<td align="left"><b>Environment variable</b><br>LOG_REQUESTS</td>
-<td>Controls whether each HTTP request to NUTCase is recorded in the logfile.<br><i><b>Optional</b></i> <i>Options: true false - Default: true</i></td>
-</tr>
-<tr>
-<td align="left"><b>Environment variable</b><br>LOG_REQUESTS_DEBUG</td>
-<td>Controls whether details of each HTTP request to NUTCase is recorded in the logfile. This can be verbose and is intended for detailed investigations only.<br><i><b>Optional</b></i> <i>Options: true false - Default: false</i></td>
-</tr>
-<tr>
-<td align="left"><b>Environment variable</b><br>ORDER_METRICS</td>
-<td>Controls whether the metrics are reported in the same order as the HON95 container send them to Prometheus. Otherwise the variables are reported in the order the server sends them.<br><i><b>Optional</b></i> <i>Options: true false - Default: true</i></td>
-</tr>
-<tr>
-<td align="left"><b>Environment variable</b><br>PORT</td>
-<td>Sets the port that NUTCase binds to. This is generally only required if you set the container network mode to ***host*** since in bridge mode the port mapping controls which port is mapped.<br><i><b>Optional</b></i> <i>Default: 9995</i></td>
-</tr>
-</tr>
 <td align="left"><b>Environment variable</b><br>TZ</td>
 <td>Time zone, e.g. Europe/London.<br><i><b>Optional</b></i> but specifying this means the log times will be in the local timezone rather than UT</td>
 </tr>
