@@ -119,3 +119,54 @@ This rework takes two variable values, a nominal value which would represent the
     control: ups.realpower.nominal
 ```
 
+### Client Count
+**Usage:** `style: cl-count`
+
+Returns a string into the variable named in the `to` field with information on the number of client computers which the serve reports as being slaved to it. `control` should be an array with the following 4 elements:
+
+* The first element is an integer representing the **expected** number of clients. 
+* The second element is a string which will be used if fewer clients than the number given above are reported
+* The third element is a string which will be used if the correct number of clients are reported
+* The fourth array element is a string which will be used if more clients than the number given above are reported
+
+For each of the three strings a substitution point can be made. The substitution tags can be either:
+* {c} - replaced by the number of clients reported by the server
+* {d} - replaced by an unsigned number which is the difference between the expected number of clients and the reported number.
+
+> [!TIP]
+> The `from` field must list the **name of the UPS device**. You can find this by opening the JSON in a web browser if you don't know what it should be.
+
+```yaml
+  - from: ups
+    to: nutcase.ups.client-count
+    style: cl-count
+    control: [ "4", 'Missing {d} of {c}', 'Clients OK ({c})', '{d} Extra']
+```
+
+In the example above, 
+* if the number of clients that the server reports is 4 then the variable `nutcase.ups.client-count` will contain:
+   * 'Clients OK (4)'
+* if the number of clients that the server reports is 3 then the variable `nutcase.ups.client-count` will contain:
+   * 'Missing 1 of 4'
+* if the number of clients that the server reports is 5 then the variable `nutcase.ups.client-count` will contain:
+   * '1 Extra'
+
+### Client Check
+**Usage:** `style: cl-check`
+
+The array `control` should contain a list of IP addresses for the expected clients. The variable in the `to` field will contain a string as follows:
+
+If all the IP addresses are found then the output will be: "All present"
+If any one of the IP addresses are not found then the output will be: "Missing 1 (10.0.10.20)"
+(Where the IP address of the missing client is listed in brackets)
+If more than one client is missing then the string will report the number of missing clients and the _first_ IP address of a missing client from the `control` list.
+
+> [!TIP]
+> The `from` field must list the **name of the UPS device**. You can find this by opening the JSON in a web browser if you don't know what it should be.
+
+```yaml
+  - from: ups
+    to: nutcase.ups.client-check
+    style: cl-check
+    control: [ '10.0.10.10', '10.0.10.178', '10.0.10.11', '10.0.10.9', '10.0.10.183', '127.0.0.1' ]
+```
