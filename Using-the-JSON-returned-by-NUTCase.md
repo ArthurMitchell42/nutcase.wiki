@@ -1,6 +1,10 @@
 NUTCase returns JSON containing information about the server followed by the variables for one, or more than one, UPS depending on how many UPS devices are being handled by this particular instance of the UPS tools. 
 
-To parse the JSON you will need to know the name (or names) of the UPS devices. If you are unsure what the name(s) are you can use telnet as described in the debugging connectivity page or simply open a browser and put the URL in to load the JSON. Most browsers will give you some type of basic formatting if the receive JSON. 
+To parse the JSON you will need to know the name (or names) of the UPS devices. If you are unsure what the name(s) are you can use telnet as described in the debugging connectivity page or simply open a browser and put the URL in to load the JSON. Most browsers will give you some type of basic formatting if the receive JSON. You can also run at the command line:
+
+```shell
+curl --silent "http://<nutcase-ip>:9995/json?target=<nut-server-ip>:3493” | jq .
+```
 
 All systems will return slightly different variables and names however a basic example of the JSON output is  as follows:  
 
