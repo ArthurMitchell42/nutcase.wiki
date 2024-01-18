@@ -172,26 +172,3 @@ Each server has an entry which must include `server`, `port` and `device`. If a 
 | password | Specify a password when the NUT server requires authentication to scrape data. For most systems this is not required. | String |  |
 | power | Specify a figure for the device power in Watts. Many UPS devices do not send the `ups.realpower.nominal` or `ups.power.nominal` variables. This means that real power values can not be displayed on the GUI. If this affects your system, specifying power here will allow this data to be displayed. | Integer |  |
 
-## Environment variables
-
-
-> [!IMPORTANT]
-> When setting the LOG_LEVEL to DEBUG you may find that the log fills up quite quickly. I suggest to only use this level during set up diagnosing connectivity issues
-
-<br>
-<table>
-<thead>
-<tr><th align="center">Parameter</th>
-<th>Function</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><b>Volume mapping</b><br>/path/to/config:/config</td>
-<td>The directory on your host that is shared with the container. The log file will be generated here.<br><i><b>Required</b></i></td>
-</tr>
-<td align="left"><b>Environment variable</b><br>TZ</td>
-<td>Time zone, e.g. Europe/London.<br><i><b>Optional</b></i> but specifying this means the log times will be in the local timezone rather than UT</td>
-</tr>
-</tbody></table>
-</p>
