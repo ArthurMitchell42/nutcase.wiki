@@ -22,7 +22,8 @@ Examples are:
 <h4 id="endpoints-metrics">Metrics & Text</h4>
 The metrics end point returns data suitable for Prometheus. If called from a browser then plain text is returned.
 Calling this end-point usually uses the _target_ parameter as this is the usual method used by Prometheus. However it can also be called with _addr_ and _port_.
-Examples are:
+
+## Examples are:
 
 ```
 http://<nutcase-ip>:<port>/metrics?target=A.B.C.D      Specifying the address of the server, assuming the default port, 3493.
