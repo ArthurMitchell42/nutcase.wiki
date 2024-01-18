@@ -17,13 +17,24 @@ Valid end points are:
 | **/raw** | JSON containing all, unprocessed, data received from the server. | This is intended for diagnostics only. |
 | **/apclog** | Displays the event data from an APC apcupsd server. | Must be used with **mode=apc** |
 
-Examples are:
+## Examples are:
 
-<h4 id="endpoints-metrics">Metrics & Text</h4>
+### The GUI
+The GUI is accessed at the root `/` end point. Only `addr` and optionally `port` parameters should be used, `target` is not supported.
+
+> [!WARNING]
+> The device name of your UPS **must* be specified along with the server address. 
+
+If no parameters are given then the server marked as `default` in the servers list is taken from the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File).
+
+```shell
+http://<nutcase-ip>:<port>?addr=A.B.C.D&dev=(your-device-name) Specifying the address of the server and the port (P).
+http://<nutcase-ip>:<port>?addr=A.B.C.D&port=P&dev=(your-device-name) Specifying the address of the server and the port (P).
+```
+
+### Metrics & Text
 The metrics end point returns data suitable for Prometheus. If called from a browser then plain text is returned.
 Calling this end-point usually uses the _target_ parameter as this is the usual method used by Prometheus. However it can also be called with _addr_ and _port_.
-
-<h3>Examples are:</h3>
 
 ```
 http://<nutcase-ip>:<port>/metrics?target=A.B.C.D      Specifying the address of the server, assuming the default port, 3493.
@@ -31,7 +42,7 @@ http://<nutcase-ip>:<port>/metrics?target=A.B.C.D:P    Specifying the address of
 http://<nutcase-ip>:<port>/metrics?addr=A.B.C.D&port=P Specifying the address of the server and the port (P).
 ```
 
-<h4 id="endpoints-json">The JSON End-point</h4>
+### The JSON End-point
 The JSON end point returns JSON data suitable for HomePage or any app that can use the formatted JSON data.
 Calling this end-point can use the _target_ parameter or the _addr_ and _port_ parameters.
 Examples are:
@@ -41,8 +52,8 @@ http://<nutcase-ip>:<port>/json?target=A.B.C.D      Specifying the address of th
 http://<nutcase-ip>:<port>/json?target=A.B.C.D:P    Specifying the address of the server and the port.
 http://<nutcase-ip>:<port>/json?addr=A.B.C.D&port=P Specifying the address of the server and the port (P).
 ```
-<h3 id="endpoints-diag">Diagnostics</h3>
-<h4 id="endpoints-log">The log End-point</h4>
+### Diagnostics
+#### The log End-point
 The log end point returns a list of the last 20, or other requested number, of lines from the log file to speed diagnostics.
 
 ```
@@ -50,14 +61,14 @@ http://<nutcase-ip>:<port>/log           View the last 20 lines of the log file.
 http://<nutcase-ip>:<port>/log?lines=30  Optionally view a given number of last lines of the log file.
 ```
 
-<h4 id="endpoints-help">The help End-point</h4>
+#### The help End-point
 The help end point returns basic usage information and advice.
 
 ```
 http://<nutcase-ip>:<port>/help
 ```
 
-<h4 id="endpoints-raw">The raw End-point</h4>
+### The raw end-point
 The raw end point returns JSON data with extra diagnostic information and is intended for support and debugging.
 
 ```
@@ -65,9 +76,6 @@ http://<nutcase-ip>:<port>/raw?target=A.B.C.D      Specifying the address of the
 http://<nutcase-ip>:<port>/raw?target=A.B.C.D:P    Specifying the address of the server and the port.
 http://<nutcase-ip>:<port>/raw?addr=A.B.C.D&port=P Specifying the address of the server and the port (P).
 ```
-
-
-
 
 ## Parameters
 
