@@ -3,6 +3,10 @@ To display the UPS data on a [HomePage](https://gethomepage.dev) page you use a 
 ![HomePage example](https://github.com/ArthurMitchell42/nutcase/blob/15578155abbdeea9f67940851eb1b176f525f863/resources/homepage-image.jpg)
 
 A basic example of this is:
+
+> [!WARNING]
+> This example will need to be **customised for your UPS device name** unless you are using a Synology NAS as the server.
+
 ```
 - UPS-Other:
     - DS9 UPS:
