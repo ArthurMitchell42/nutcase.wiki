@@ -48,6 +48,10 @@ A basic example of this is:
                     - value: "OB"
                       to: Discharge
 ```
+
+> [!TIP]
+> To use NUTCase to make more substantial changes to variables that are more human friendly see [Reworking Variables](https://github.com/ArthurMitchell42/nutcase/wiki/Reworking-variables-using-the-configuration-file) 
+
 Where the url entry points to the NUTCase app and the target parameter points to the NUT server. See the [Accessing and using NUTCase](https://github.com/ArthurMitchell42/nutcase/wiki/Accessing-and-Using-NUTCase) for details of how to specify targets (servers).
 
 If you want to see what UPS variables are available from your UPS then you can call the endpoint in a browser to get a list of entries.
@@ -63,5 +67,3 @@ From this you can, for example, access the UPS load data as a field in HomePage 
 You can then add the variable name such as _ups.load_ or _ups.model_ for example.
 
 The HomePage API page gives simple examples of manipulating JSON data to scale a numeric for example or to map the basic status messages such as OL, OB, LB etc. to more human readable strings.
-
-To use NUTCase to make more substantial changes to variables that are more human friendly see [Reworking Variables](https://github.com/ArthurMitchell42/nutcase/wiki/Reworking-variables-using-the-configuration-file) 
