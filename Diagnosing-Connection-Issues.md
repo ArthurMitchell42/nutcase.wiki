@@ -33,6 +33,15 @@ On a suitable machine run telnet and connect to the NUT server machine and port:
 
 If the command connects to the server then type **in upper case** VER and press return. The server should print a string indicating the version of the NUT server software. 
 
+```shell
+  VER
+    DSM7-1-1-42930-workplus-version2-repack-42930-220712
+  LIST UPS
+    BEGIN LIST UPS
+    UPS ups "Description unavailable"
+    END LIST UPS
+```
+
 If the connection is refused or you get an error message starting with ERR … then go to the debugging the NUT server. 
 
 After this type LIST UPS **again in upper case**, and press return. You should see something like this: 
