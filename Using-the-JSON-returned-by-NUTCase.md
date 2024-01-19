@@ -34,11 +34,53 @@ The root level entries server version, address and port are basic information ab
 
 If the NUT server is handling multiple UPS devices then at the end of the variable list another UPS device name will be given followed by the variable list for that device. 
 
-## Filtering The JSON <img src="https://img.shields.io/badge/New_in_V0.3.0_Beta_2-8A2BE2">
+## Filtering The JSON <img src="https://img.shields.io/badge/New_in_V0.3.0_Beta_4-8A2BE2">
 
 If you are taking the JSON data into a monitoring tool such as Uptime Kuma then you may want to take get only one or two variable values returned in the query. This would be useful if the receiver has only a simple __sub-string found__ mechanism to check the data.
 
+For example, if the full JSON returned by calling `http://(nutcase-ip):(port)/json?addr=(server-ip)&dev=ups` is:
 
+```json
+{
+  "nutcase_version": "NUTCase-UI 0.3.0 Beta 4", 
+  "server_version": "DSM7-1-1-42930-workplus-version2-repack-42930-220712", 
+  "server_address": "10.0.10.9", 
+  "server_port": 3493, 
+  "ups": {
+    "description": "Description unavailable", 
+    "battery.charge": "100", 
+    "battery.charge.low": "10", 
+    "battery.charge.warning": "20", 
+    "battery.mfr.date": "CPS", 
+    "battery.runtime": "1500", 
+    "input.transfer.high": "260", 
+    "input.transfer.low": "170", 
+    "input.voltage": "231.0", 
+    "input.voltage.nominal": "230",
+    "ups.load": "20",
+    "ups.status": "OL", 
+    "ups.timer.shutdown": "-60", 
+    "ups.timer.start": "-60",
+    }
+}
+```
+
+Then adding an `elem` parameter thus: `http://(nutcase-ip):(port)/json?addr=(server-ip)&dev=ups&elem=ups/ups.status` the returned JSON will be:
+
+```json
+{
+  "ups/ups.status": "OL"
+}
+```
+
+You can add as many `elem` parameters as you require, so for example `http://(nutcase-ip):(port)/json?addr=(server-ip)&dev=ups&elem=ups/ups.status&elem=ups/ups.load` will return:
+
+```json
+{
+  "ups/ups.status": "OL", 
+  "ups/ups.load": "19"
+}
+```
 
 ## Using The JSON With HomePage
 
