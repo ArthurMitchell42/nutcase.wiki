@@ -1,3 +1,5 @@
+## Introduction
+
 NUTCase returns JSON containing information about the server followed by the variables for one, or more than one, UPS depending on how many UPS devices are being handled by this particular instance of the UPS tools. 
 
 To parse the JSON you will need to know the name (or names) of the UPS devices. If you are unsure what the name(s) are you can use telnet as described in the debugging connectivity page or simply open a browser and put the URL in to load the JSON. Most browsers will give you some type of basic formatting if the receive JSON. You can also run at the command line:
@@ -5,6 +7,7 @@ To parse the JSON you will need to know the name (or names) of the UPS devices. 
 ```shell
 curl --silent "http://<nutcase-ip>:9995/json?target=<nut-server-ip>:3493” | jq .
 ```
+## Example Data
 
 All systems will return slightly different variables and names however a basic example of the JSON output is  as follows:  
 
@@ -30,6 +33,14 @@ All systems will return slightly different variables and names however a basic e
 The root level entries server version, address and port are basic information about the server. The name of the UPS device comes next and in this case is apcmain1. In order to access the dat you will need to know the name assigned to the UPS. 
 
 If the NUT server is handling multiple UPS devices then at the end of the variable list another UPS device name will be given followed by the variable list for that device. 
+
+## Filtering The JSON
+
+If you are taking the JSON data into a monitoring tool such as Uptime Kuma then you may want to take get only one or two variable values returned in the query. This would be useful if the receiver has only a simple __sub-string found__ mechanism to check the data.
+
+
+
+## Using The JSON With HomePage
 
 If you are using the JSON with HomePage then you should use the customapi widget to get and access the JSON data. 
 
