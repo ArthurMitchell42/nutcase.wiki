@@ -62,6 +62,12 @@ For example, if the full JSON returned by calling `http://(nutcase-ip):(port)/js
     "ups.timer.shutdown": "-60", 
     "ups.timer.start": "-60",
     }
+  "clients": {
+    "count": 3, 
+    "list": [
+      "10.0.10.10", "10.0.10.183", "127.0.0.1"
+    ]
+  }
 }
 ```
 
@@ -70,6 +76,16 @@ Then adding an `elem` parameter thus: `http://(nutcase-ip):(port)/json?addr=(ser
 ```json
 {
   "ups/ups.status": "OL"
+}
+```
+
+The format for `elem` separates steps in the JSON with `/` characters and so to get the `server_address` value you would use `&elem=server_address' and to get the `client` `count` value, `&elem=ups/clients/count`.
+
+You can also get elements of an array so to get the second IP address in the clients list you can use `&dev=ups&elem=ups/clients/list/1` which would return:
+
+```json
+{
+  "ups/clients/list/1": "10.0.10.183"
 }
 ```
 
