@@ -8,7 +8,9 @@ Welcome to the nutcase wiki!
 * Supports formatting the UPS status as JSON for use with the beautiful [HomePage](https://gethomepage.dev/) app.
 * The JSON output can be used with [Uptime Kuma](https://github.com/louislam/uptime-kuma) and other reporting, alarming and monitoring apps.
 * Provides diagnostic information and usage information.
-* Supports APC apcupsd servers
+* Supports APC apcupsd servers for graphic display **and** metric scraping - **Use one PRometheus and Grafana dashboard for all servers.**
+* Supports filtering of JSON elements to support simple monitoring apps. See [Filtering the JSON](https://github.com/ArthurMitchell42/nutcase/wiki/Using-the-JSON-returned-by-NUTCase#filtering-the-json-)
+
 ### How it work
 NUTCase forms a bridge between any number of UPS server daemons and text/JSON consumers.
 
