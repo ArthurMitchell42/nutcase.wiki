@@ -36,7 +36,7 @@ If the NUT server is handling multiple UPS devices then at the end of the variab
 
 ## Filtering The JSON <img src="https://img.shields.io/badge/New_in_V0.3.0_Beta_4-8A2BE2">
 
-If you are taking the JSON data into a monitoring tool such as Uptime Kuma then you may want to take get only one or two variable values returned in the query. This would be useful if the receiver has only a simple __sub-string found__ mechanism to check the data.
+If you are taking the JSON data into a monitoring tool such as Uptime Kuma then you may want to get only one or two variable values returned in the query. This would be useful if the receiver has only a simple __sub-string found__ mechanism to check the data.
 
 For example, if the full JSON returned by calling `http://(nutcase-ip):(port)/json?addr=(server-ip)&dev=ups` is:
 
