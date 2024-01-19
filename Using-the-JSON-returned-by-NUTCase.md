@@ -94,7 +94,7 @@ You can add as many `elem` parameters as you require, so for example `http://(nu
 ```json
 {
   "ups/ups.status": "OL", 
-  "ups/ups.load": "19"
+  "ups/ups.load": "20"
 }
 ```
 
