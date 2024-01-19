@@ -94,7 +94,7 @@ Valid URL parameters are:
 |   | http://(nutcase-ip):(nutcase-port)/json?addr=10.20.30.40 | Sets the server address. <br>The default port is inferred by the mode (**apc** or **nut**) |
 |   | http://(nutcase-ip):(nutcase-port)/json?addr=10.20.30.40&port=4567 | Sets the server address and explicitly sets the port, if a non-statndard one is in use. |
 | **port**  | Specifies the port of the target server | Explicitly defines the **port** when using **addr** |
-| **elem**  | Causes the JSON to be filtered to return **only** the listed elements. | Multiple `elem` attributes can be specified, See [Filtering the JSON](https://github.com/ArthurMitchell42/nutcase/wiki/Using-the-JSON-returned-by-NUTCase#filtering-the-json) |
+| **elem**  | Causes the JSON to be filtered to return **only** the listed elements. <img src="https://img.shields.io/badge/New_in_V0.3.0_Beta_4-8A2BE2"> | Multiple `elem` attributes can be specified, See [Filtering the JSON](https://github.com/ArthurMitchell42/nutcase/wiki/Using-the-JSON-returned-by-NUTCase#filtering-the-json) |
 
 
 
