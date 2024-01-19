@@ -4,7 +4,7 @@
 Welcome to the nutcase wiki!
 
 ### Key features
-* Supports pulling data from a NUT server and formatting the UPS status for the [Prometheus](https://prometheus.io/) logging system
+* Supports pulling data from NUT and APC servers and formatting the UPS status for the [Prometheus](https://prometheus.io/) logging system
 * Supports formatting the UPS status as JSON for use with the beautiful [HomePage](https://gethomepage.dev/) app.
 * The JSON output can be used with [Uptime Kuma](https://github.com/louislam/uptime-kuma) and other reporting, alarming and monitoring apps.
 * Provides diagnostic information and usage information.
