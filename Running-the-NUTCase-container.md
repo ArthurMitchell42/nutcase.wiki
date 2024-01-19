@@ -48,6 +48,7 @@ services:
 | /path/to/config:/config | The directory on your host that is shared with the container. The log file will be generated here. | <b>Required</b> |
 | <b>Environment variables</b> |  |  |
 | TZ | Time zone, e.g. Europe/London. | <b>Optional</b> but specifying this means the log times will be in the local time zone rather than UT |
+| LOG_LEVEL | Sets the log detail. | <b>Optional</b> This value is overridden if the configuration file specifies `log_level:` in `settings` |
 
 > [!TIP]
 > To help diagnostics and see what information the server is returning about the UPS you can use optional variables such as LOG_LEVEL.
