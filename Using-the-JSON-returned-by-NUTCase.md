@@ -34,7 +34,7 @@ The root level entries server version, address and port are basic information ab
 
 If the NUT server is handling multiple UPS devices then at the end of the variable list another UPS device name will be given followed by the variable list for that device. 
 
-## Filtering The JSON
+## Filtering The JSON <img src="https://img.shields.io/badge/New_in_V0.3.0_Beta_2-8A2BE2">
 
 If you are taking the JSON data into a monitoring tool such as Uptime Kuma then you may want to take get only one or two variable values returned in the query. This would be useful if the receiver has only a simple __sub-string found__ mechanism to check the data.
 
