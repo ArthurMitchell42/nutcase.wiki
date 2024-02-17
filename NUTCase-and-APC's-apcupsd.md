@@ -3,19 +3,6 @@ Support for APC is maturing and reworking variables now supported. The `/metrics
 
 I don't currently have access to a live APC device and so I would be very grateful for any JSON captures from any APC devices with the model name. If you can help, please attach the JSON files to an issue and I will check and update support for APC when possible.
 
-```mermaid
-gantt
-dateFormat  YYYY-MM-DD
-title Adding GANTT diagram to mermaid
-excludes weekdays 2014-01-10
-
-section A section
-Completed task            :done,    des1, 2014-01-06,2014-01-08
-Active task               :active,  des2, 2014-01-09, 3d
-Future task               :         des3, after des2, 5d
-Future task2               :         des4, after des3, 5d
-```
-
 Note in the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File) the parameter `apc_strip_units` now allows the variable data returned by APC to be tidied up for presentation to HomePage.
 
 ## Automatic translation - From V0.3.0 Beta
