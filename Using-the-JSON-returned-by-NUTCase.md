@@ -79,7 +79,7 @@ Then adding an `elem` parameter thus: `http://(nutcase-ip):(port)/json?addr=(ser
 }
 ```
 
-The format for `elem` separates steps in the JSON with `/` characters and so to get the `server_address` value you would use `&elem=server_address' and to get the `client` `count` value, `&elem=ups/clients/count`.
+The format for `elem` separates steps in the JSON with `/` characters and so to get the `server_address` value you would use `&elem=server_address` and to get the client count value, `&elem=ups/clients/count`.
 
 You can also get elements of an array so to get the second IP address in the clients list you can use `&dev=ups&elem=ups/clients/list/1` which would return:
 
