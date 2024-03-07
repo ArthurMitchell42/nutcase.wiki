@@ -1,6 +1,6 @@
 ## Parameters
 
-The most basic requirements to run NUTCase are:
+NUTCase is used as a Docker container and can be pulled from [DockerHub](https://hub.docker.com/r/kronos443/nutcase). The most basic requirements to run NUTCase are:
 * A volume mapping to the location you place the configuration file and to which the log is written
 * A port mapping to expose the container end-point
 
@@ -9,7 +9,7 @@ The most basic requirements to run NUTCase are:
 ```shell
 docker run -d \
         --name NUTCase \
-        -v /path/to/config:/config \
+        -v /path/to/config_dir:/config \
         -e TZ=Europe/London  \
         -p 9995:9995 \
         --restart always \
@@ -31,11 +31,10 @@ services:
     image: kronos443/nutcase:latest
     container_name: NUTCase
     restart: always
-    user: "$PUID:$PGID"
     ports:
       - "$NUTEXPORT_PORT:9995"
     volumes:
-      - '$DOCKER_DIR/nutcase:/config'
+      - '$DOCKER_DIR/config_dir:/config'
     environment:
       TZ: $TZ
 ```
@@ -68,7 +67,7 @@ services:
     environment:
       TZ: $TZ
       # LOG_LEVEL - DEBUGVV DEBUGV DEBUG INFO WARNING ERROR CRITICAL & FATAL are the options
-      LOG_LEVEL: INFO  
+      LOG_LEVEL: INFO
     healthcheck:
       test: wget --spider -q  http://127.0.0.1:$NUTEXPORT_PORT/help
       interval: 3m30s
@@ -78,4 +77,4 @@ services:
 ```
 
 > [!NOTE]
-> The log files will rotate when the reach **250KB** and up to 5 versions will be kept with the extensions <i>.log.1, .log.2, .log.3, .log.4, .log.5</i>
+> By default the log files will rotate when the reach **250KB** and up to 5 versions will be kept with the extensions <i>.log.1, .log.2, .log.3, .log.4, .log.5</i>. This can be custominsed in the configuration file.
