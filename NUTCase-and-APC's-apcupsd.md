@@ -5,7 +5,7 @@ I don't currently have access to a live APC device and so I would be very gratef
 
 Note in the [configuration file](https://github.com/ArthurMitchell42/nutcase/wiki/The-Configuration-File) the parameter `apc_strip_units` now allows the variable data returned by APC to be tidied up for presentation to HomePage.
 
-## Automatic translation - From V0.3.0 Beta
+## Automatic translation - From V0.3.0
 
 From the beta releases of V0.3.0 on there is some automatic translation of the APC variables in to NUT format information. This process is **adative** in that a JSON scrape will return all the APC variables as well as translated NUT values.
 
@@ -41,32 +41,32 @@ The data supplied by the APC apcupsd is quite different to that which is supplie
 
 An example configuration for your homepage `services.yaml` which returns useful data is:
 
-```
+```yaml
    - APC Back-UPS ES 700G:
         href: http://X.X.X.X:9995/log?lines=40
         description: APC Back-UPS ES 700G
-        icon: ups.png
+        icon: http://X.X.X.X:9995/static/favicon.ico
         widget:
             type: customapi
             url: http://X.X.X.X:9995/json?mode=apc&target=Y.Y.Y.Y:3551
             refreshInterval: 60000 # In milliseconds, set to ~60s
             method: GET
             mappings:
-                - field: 
+                - field:
                     APC Back-UPS ES 700:
                       LINEV
                   label: Input
                   format: text
-                - field: 
+                - field:
                     APC Back-UPS ES 700: BCHARGE
                   label: Battery charge
                   format: text
-                - field: 
+                - field:
                     APC Back-UPS ES 700:
                       LOADPCT
                   label: Power
                   format: text
-                - field: 
+                - field:
                     APC Back-UPS ES 700:
                       UPSMODE
                   label: Status

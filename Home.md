@@ -38,4 +38,5 @@ Using NUTCase
 Advanced useage
   * [Customising data for HomePage and UptimeKuma](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-Data-Displayed-on-the-HomePage-App)
   * [With APC devices](https://github.com/ArthurMitchell42/nutcase/wiki/NUTCase-and-APC's-apcupsd)
-
+  * [Custom variables](https://github.com/ArthurMitchell42/nutcase/wiki/Reworking-variables-using-the-configuration-file)
+  * [WebHooks](https://github.com/ArthurMitchell42/nutcase/wiki/WebHooks)
