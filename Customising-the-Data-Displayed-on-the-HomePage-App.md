@@ -1,4 +1,4 @@
-[HomePage V0.8.9 brings a new feature](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-Data-Displayed-on-the-HomePage-App/_edit#homepage-v089-on-wards)
+[HomePage V0.8.9 brings an interesting new feature](https://github.com/ArthurMitchell42/nutcase/wiki/Customising-the-Data-Displayed-on-the-HomePage-App#homepage-v089-on-wards)
 
 To display the UPS data on a [HomePage](https://gethomepage.dev) page you use a [customapi widget](https://gethomepage.dev/v0.7.3/widgets/services/customapi).
 
