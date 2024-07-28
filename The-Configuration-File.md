@@ -134,7 +134,7 @@ Each server has an entry which must include `server`, `port` and `device`. If a 
 | ----- | -------- | ------- | -------------------- |
 | server | Sets address of the NUT or APC server | IPv4 |  |
 | port | Sets port of the NUT or APC server | IPv4 |  |
-| name | Sets a friendly name that will be displayed on the GUI Devices menu.| String |  |
+| displayname | Sets a friendly name that will be displayed on the GUI Devices menu.| String |  |
 | device | Sets name of the UPS to which these settings belong | IPv4 |  |
 | mode | Specify whether this server is NUT or APC (apcupsd) | String 'apc' or 'nut' | 'nut' |
 | default | Add this to only one entry to mark it as the default to use when the root end point, `/` is called with not `addr` parameter. | Boolean | False |
