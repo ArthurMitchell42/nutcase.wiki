@@ -116,6 +116,7 @@ servers:
     device: 'ups'
     default: true
     power: 550
+    displayname: 'Upstairs Eaton'
     username: monuser
     password: secret
   - server: "10.0.10.184"
