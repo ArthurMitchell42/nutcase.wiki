@@ -98,7 +98,6 @@ settings:
   order_metrics: True
   coloured_log: True
   default_log_lines: 20
-  server_port: 9995
 ```
 
 All values are optional.
