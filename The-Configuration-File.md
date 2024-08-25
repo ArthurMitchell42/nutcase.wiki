@@ -112,21 +112,18 @@ The general format of this section is as follows:
 servers:
   - server: "10.0.10.9"
     port: 3493
-    device: 'ups'
     default: true
-    power: 550
-    displayname: 'Upstairs Eaton'
-    username: monuser
-    password: secret
+    devices:
+      - device: 'ups'
+        power: 550
+        displayname: 'Downstairs CyberPower'
   - server: "10.0.10.184"
     port: 3493
-    device: 'alpha'
-    power: 2000
-  - server: "10.0.10.225"
-    port: 3551
-    device: 'SU600'
-    mode: 'apc'
-    power: 600
+    devices:
+      - device: 'SU600'
+        mode: 'apc'
+        power: 600
+        displayname: 'Upstairs Eaton'
 ```
 Each server has an entry which must include `server`, `port` and `device`. If a server is hosting more that one UPS device then there must be one entry for each device with the same server address. This is necessary to support login credentials. The optional entries are listed below.
 
